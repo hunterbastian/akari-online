@@ -54,7 +54,7 @@ The ship is home. You personalize it and it grows with you.
 
 - Exterior: hand-made glossy white Destiny 1-inspired Blender jumpship, `assets/ships/jumpship.glb`, no Draco, dithered.
 - Interior: blocky warehouse cabin and a Star Trek-style shuttle bay door.
-- Ship computer: retro CRT-green screens only. No floating HUD glass. The only overlay is the small green pixel speed line and the E hint.
+- Ship computer: retro CRT-green screens only. The title screen is the ship computer booting. No floating HUD glass. The only overlay is the small green pixel speed line and the E hint.
 - Look: flat 2012-Minecraft lighting (per-face shading, soft corner AO, contact shadows) plus a little shader polish. Pixelated and dithered. Destiny filmic grade: teal shadows, warm highlights, lifted blacks, bloom, film grain.
 - Mina: brutalist megastructures are the style reference. City work is paused.
 
@@ -64,10 +64,10 @@ Every fixed bug gets a lint rule in `tools/lint.py` or a test under `test/`. A f
 
 Performance budget in `tools/budget.py`, last measured on this merge:
 
-- worst frame 75.0 ms (limit 140)
-- 209 draw calls (limit 500)
-- 411 nodes (limit 1200)
-- pack 1,263,157 bytes (limit 1.8 MB)
+- worst frame 72.9 ms (limit 140)
+- 254 draw calls (limit 500)
+- 418 nodes (limit 1200)
+- pack 1,264,470 bytes (limit 1.8 MB)
 
 ## Architecture
 
@@ -83,7 +83,7 @@ Performance budget in `tools/budget.py`, last measured on this merge:
 - `scripts/flight/orbit_pilot.gd` circular orbit. `AUTOPILOT ORBIT` eases onto it. Manual thrust, yaw, lift, or boost cancels it while seated. `AUTOPILOT OFF` and `STOP` cancel from anywhere. Walking the cabin does not cancel it. Engaging notes `Autopilot set to orbit Mina`.
 - `scripts/flight/ship_save.gd` and `ship_keeper.gd` write `user://akari_save.json`. The file has `save_version` (currently 1). `migrate()` lifts an old bare log into version 1. A newer file is left alone. Writes go to a temp file, then rename. Sections: `log`, `lights`, `flight`, `autopilot`, `extras`. `extras` is the open slot for a ship name, decorations, and upgrades. The ship implements `save_autopilot()` / `load_autopilot()`. Autosave is about every 60 s, and also on pause, window close, and quit. `SAVE` prints `SHIP STATE SAVED`. A return notes `Pilot returned after N Mina days away` when at least one Mina day passed, otherwise `Pilot returned`.
 - `scripts/world/planet_body.gd` Mina, atmosphere shells, and the paused megastructure city.
-- `scripts/ui/flight_hud.gd` the green pixel HUD. `scripts/ui/title_director.gd` the title drift. It calls `set_flight_active(true)` when the fade finishes. Until then the ship is inactive on a normal launch.
+- `scripts/ui/flight_hud.gd` the green pixel HUD. `scripts/ui/title_card.gd` the title: the ship computer boots in CRT green (boot lines, AKARI ONLINE wordmark, `> PRESS ANY KEY`), then collapses like a CRT switching off. The app icon `icon.svg` matches it. `AKARI_TITLE=1` with `AKARI_SHOT_AT=4.5` grabs a still once the boot finishes. `scripts/ui/title_director.gd` the title drift. It calls `set_flight_active(true)` when the fade finishes. Until then the ship is inactive on a normal launch.
 
 ## Workflow
 
