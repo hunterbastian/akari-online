@@ -39,6 +39,7 @@ RULES = [
     ("time-command", "scripts/flight/cabin_terminal.gd", "TIME", "HELP can list the TIME command"),
     ("autopilot-command", "scripts/flight/cabin_terminal.gd", "AUTOPILOT", "HELP can list AUTOPILOT"),
     ("ship-save", "scripts/flight/cabin_terminal.gd", "SAVE", "HELP can list the SAVE command"),
+    ("title-crt", "scripts/ui/title_card.gd", "PRESS ANY KEY", "the title is the ship computer boot screen"),
     ("ship-save-flight", "scripts/flight/ship_controller.gd", "capture_flight", "the ship can be written into the save"),
 ]
 

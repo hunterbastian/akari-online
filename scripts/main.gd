@@ -7,6 +7,7 @@ const _PostProfile := preload("res://scripts/data/post_profile.gd")
 
 var _shot := false
 var _title_card := false
+var _title_shot_at := 2.4
 var _cabin_view := ""
 var _shot_time := 0.0
 var _shot_frames := 0
@@ -45,6 +46,8 @@ func _ready() -> void:
 	var user_args := OS.get_cmdline_user_args()
 	_tour = user_args.has("--tour") or user_args.has("--walk") or user_args.has("--film") or user_args.has("--zones") or user_args.has("--bay") or user_args.has("--hull") or user_args.has("--mega") or user_args.has("--atmo") or user_args.has("--interior") or user_args.has("--exterior")
 	_title_card = OS.get_environment("AKARI_TITLE") == "1"
+	if not OS.get_environment("AKARI_SHOT_AT").is_empty():
+		_title_shot_at = float(OS.get_environment("AKARI_SHOT_AT"))
 	_cabin_view = OS.get_environment("AKARI_CABIN")
 	_read_cli()
 	_stand_test = user_args.has("--stand-test")
@@ -400,7 +403,7 @@ func _process(delta: float) -> void:
 		return
 	if _title_card and not _shot and not _shot_saved:
 		_shot_time += delta
-		if _shot_time >= 2.4:
+		if _shot_time >= _title_shot_at:
 			_shot_saved = true
 			_capture.call_deferred()
 		return

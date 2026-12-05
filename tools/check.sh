@@ -24,6 +24,7 @@ fi
 "$GODOT" --headless --path . --script res://test/test_ship_save.gd
 "$GODOT" --headless --path . -- --stand-test
 "$GODOT" --headless --path . --script res://test/test_sol_planet.gd
+"$GODOT" --headless --path . --script res://test/test_title_card.gd
 if [ "${SKIP_BENCH:-}" = "1" ]; then
   exit 0
 fi
